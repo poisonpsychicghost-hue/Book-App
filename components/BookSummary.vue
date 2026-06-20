@@ -1,10 +1,10 @@
 <template>
     <div v-if="book" class="book-summary">
-        <h3>Summary for {{ book.title }}</h3>
-        <p>{{ summary || 'No summary available' }}</p>
+        <h3 :style="dynamicFontStyle">Summary for {{ book.title }}</h3>
+        <p :style="dynamicFontStyle">{{ summary || 'No summary available' }}</p>
     </div>
     <div v-else>
-        <p>Select a book to view its summary...</p>
+        <p :style="dynamicFontStyle">Select a book to view its summary...</p>
     </div>
 
 
@@ -12,6 +12,30 @@
 
 
 <script setup>
+import { computed } from 'vue'
+import { useUserPrefsStore } from '~/stores/userPrefs'
+
+const prefs = useUserPrefsStore()
+
+const fontMap = {
+  'sans-serif1': 'var(--font-sans-1)',
+  'sans-serif2': 'var(--font-sans-2)',
+  'serif1': 'var(--font-serif-1)',
+  'serif2': 'var(--font-serif-2)',
+  'cursive': 'var(--font-cursive)',
+  'monospace': 'var(--font-mono)'
+}
+const sizeMap = {
+  'small': 'var(--font-size-s)',
+  'medium': 'var(--font-size-m)',
+  'large': 'var(--font-size-l)',
+  'very-large': 'var(--font-size-vl)'
+}
+const dynamicFontStyle = computed(() => ({
+  fontFamily: fontMap[prefs.typeface] || 'inherit',
+  fontSize: sizeMap[prefs.fontSize] || 'inherit'
+}))
+
 defineProps({
     book: Object,
     summary: String

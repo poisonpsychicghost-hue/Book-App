@@ -1,13 +1,16 @@
 <template>
+    <div class="tab-title">
+        <h2>{{ prefs.name }}'s Settings</h2>
+    </div>
     <form class="user-prefs" @submit.prevent>
         <label>
         Name:
-        <input v-model="name" placeholder="User" />
+        <input v-model="prefs.name" placeholder="User" />
         </label>
 
         <label>
             Theme: 
-            <select v-model="theme">
+            <select v-model="prefs.theme">
                 <option value="dark">Dark</option>
                 <option value="light">Light</option>
             </select>
@@ -15,9 +18,9 @@
 
         <label>
             Typeface:
-            <select v-model="typeface">
+            <select v-model="prefs.typeface">
                 <option value="sans-serif1">Sans Serif 1</option>
-                <option value="sans-serif2">Sane Serif 2</option>
+                <option value="sans-serif2">Sans Serif 2</option>
                 <option value="serif1">Serif 1</option>
                 <option value="serif2">Serif 2</option>
                 <option value="cursive">Cursive</option>
@@ -27,7 +30,7 @@
 
         <label>
             Font Size:
-            <select v-model="fontSize">
+            <select v-model="prefs.fontSize">
                 <option value="small">Small</option>
                 <option value="medium">Medium</option>
                 <option value="large">Large</option>
@@ -37,7 +40,7 @@
 
         <label>
             Default API 1:
-            <select v-model="api1">
+            <select v-model="prefs.api1">
                 <option value="0">API 0</option>
                 <option value="1">API 1</option>
                 <option value="2">API 2</option>
@@ -46,8 +49,8 @@
         </label>
 
         <label>
-            Default API 1:
-            <select v-model="api2">
+            Default API 2:
+            <select v-model="prefs.api2">
                 <option value="none">None</option>
                 <option value="0">API 0</option>
                 <option value="1">API 1</option>
@@ -55,38 +58,24 @@
                 <option value="3">API 3</option>
             </select>
         </label>
+        <button type="button" @click="prefs.resetPrefs()">Reset</button>
 
-        <button type="button" @click="resetPrefs">Reset</button>
     </form>
 </template>
 
 <script setup>
-import { ref } from 'vue'
+import { watch, onMounted } from 'vue'
+import { useUserPrefsStore } from '~/stores/userPrefs'
 
-const name = ref('User')
-const theme = ref('dark')
-const typeface = ref('sans-serif1')
-const fontSize = ref('medium')
-const api1 = ref('0')
-const api2 = ref('none')
+const prefs = useUserPrefsStore()
 
-function setTheme(theme) {
-  document.documentElement.dataset.theme = theme
-}
-
-watch(theme, (val) => {
-    document.documentElement.dataset.theme = val
+onMounted(() => {
+    prefs.loadPrefs()
 })
 
-
-function resetPrefs() {
-    name.value = 'User'
-    theme.value = 'dark'
-    typeface.value = 'sans-serif1'
-    fontSize.value = 'medium'
-    api1.value = '0'
-    api2.value = 'none'
-}
+watch(prefs.theme, (val) => {
+    document.documentElement.dataset.theme = val
+})
 
 </script>
 

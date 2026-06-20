@@ -2,25 +2,46 @@
 
     <div class="book-card-main" >
         <div class="book-card-header">
-            <h2>{{ book.title }}</h2>
+            <h2 >{{ book.title }}</h2>
             <button class="summary-button" @click="selectBook">Summary</button>
-            <p>Author: {{ book.author }}</p>
+            <p class="book-card-info" :style="dynamicFontStyle">Author: {{ book.author }}</p>
             <img :src="book.coverUrl" />
         </div>
         <div class="book-card-info">
-            <h2>About:</h2>
-            <p>{{ book.description }}</p>
+            <h2 :style="dynamicFontStyle">About:</h2>
+            <p :style="dynamicFontStyle">{{ book.description }}</p>
         </div>
     </div>
 
 </template>
 
 <script setup>
+import { useUserPrefsStore } from '~/stores/userPrefs';
+
+const prefs = useUserPrefsStore()
 const props = defineProps({
     book: Object
 });
 
 const emit = defineEmits(['select'])
+const fontMap = {
+  'sans-serif1': 'var(--font-sans-1)',
+  'sans-serif2': 'var(--font-sans-2)',
+  'serif1': 'var(--font-serif-1)',
+  'serif2': 'var(--font-serif-2)',
+  'cursive': 'var(--font-cursive)',
+  'monospace': 'var(--font-mono)'
+}
+const sizeMap = {
+  'small': 'var(--font-size-s)',
+  'medium': 'var(--font-size-m)',
+  'large': 'var(--font-size-l)',
+  'very-large': 'var(--font-size-vl)'
+}
+const dynamicFontStyle = computed(() => ({
+  fontFamily: fontMap[prefs.typeface] || 'inherit',
+  fontSize: sizeMap[prefs.fontSize] || 'inherit'
+}))
 
 function selectBook() {
     emit('select', props.book)
