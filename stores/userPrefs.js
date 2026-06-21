@@ -6,8 +6,7 @@ export const useUserPrefsStore = defineStore('userPrefs', {
         theme: 'light',
         typeface: 'sans-serif1',
         fontSize: 'medium',
-        api1: '0',
-        api2: 'none',
+        api1: 'google',
     }),
     actions: {
         setPref(key, value) {

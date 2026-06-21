@@ -1,6 +1,6 @@
 <template>
     <div class="book-lookup">
-        <SearchBar @search="'handleSearch'" />
+        <SearchBar @search="handleSearch" />
         <BookList @select="handleSelect" :books="results" />
         <BookSummary :book="selectedBook" />
     </div>
@@ -11,22 +11,19 @@ import { ref } from 'vue';
 import SearchBar from './SearchBar.vue';
 import BookList from './BookList.vue';
 import BookSummary from './BookSummary.vue';
-import { mockBooks } from '~/data/mockBooks.js';
+import { useBookLookup } from '~/composables/useBookLookup.js';
 
-const results = ref(mockBooks)
 const selectedBook = ref(null)
+const results = ref([]) 
+const { lookupBooks } = useBookLookup()
 
-function handleSearch(term) {
-    console.log('Searched for:', term)
-    results.value = mockBooks.filter(
-        book => book.title.toLowerCase().includes(term.toLowerCase())
-    )
-}
+async function handleSearch(term) {
+    results.value = await lookupBooks(term)
 
+}   
 function handleSelect(book) {
     selectedBook.value = book
 }
-
 </script>
 
 <style scoped>

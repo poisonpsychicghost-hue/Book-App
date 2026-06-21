@@ -1,4 +1,5 @@
 <template>
+    <div>
     <div class="tab-title">
         <h2>{{ prefs.name }}'s Settings</h2>
     </div>
@@ -39,39 +40,25 @@
         </label>
 
         <label>
-            Default API 1:
+            Default API:
             <select v-model="prefs.api1">
-                <option value="0">API 0</option>
-                <option value="1">API 1</option>
-                <option value="2">API 2</option>
-                <option value="3">API 3</option>
+                <option value="google">Google Books</option>
+                <option value="openlibrary">Open Library</option>
             </select>
         </label>
 
-        <label>
-            Default API 2:
-            <select v-model="prefs.api2">
-                <option value="none">None</option>
-                <option value="0">API 0</option>
-                <option value="1">API 1</option>
-                <option value="2">API 2</option>
-                <option value="3">API 3</option>
-            </select>
-        </label>
         <button type="button" @click="prefs.resetPrefs()">Reset</button>
 
     </form>
+    </div>
 </template>
 
 <script setup>
-import { watch, onMounted } from 'vue'
+import { onMounted } from 'vue'
 import { useUserPrefsStore } from '~/stores/userPrefs'
 
 const prefs = useUserPrefsStore()
 
-onMounted(() => {
-    prefs.loadPrefs()
-})
 
 watch(prefs.theme, (val) => {
     document.documentElement.dataset.theme = val

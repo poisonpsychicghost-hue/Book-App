@@ -1,23 +1,25 @@
 <template>
     <div class="login-page">
-        <h2>Login</h2>
-        <form @sumbit.prevent>
-            <label>
-                Username:
-                <input type="text" />
-            </label>
-            <label>
-                Password:
-                <input type="password" />
-            </label>
-            <button type="submit" disabled>Login (Coming Soon!)</button>
-        </form>
-    </div>
+       <h2>Sign in with Google</h2>
+       <GoogleLogin :clientId="clientId" @success="onLoginSuccess" @error="onLoginError"/>
+     </div>
 
 </template>
 
 <script setup>
+import { GoogleLogin } from 'vue3-google-login';
+import { useUserPrefsStore } from '~/stores/userPrefs';
 
+const clientId = import.meta.env.VITE_GOOGLE_CLIENT_ID
+const prefs = useUserPrefsStore()
+
+function onLoginSuccess(response) {
+  prefs.name = response.profileObj?.name || 'User'
+}
+function onLoginError(error) {
+  console.error('Google Login Error:', error)
+  alert('Failed to log in with Google')
+}
 
 </script>
 

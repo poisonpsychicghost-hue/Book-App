@@ -32,7 +32,7 @@
 </template>
 
 <script setup>
-import { ref, watch } from 'vue';
+import { ref, watch, onMounted  } from 'vue';
 import { mockBooks } from '../data/mockBooks.js';
 import BookLookup from '~/components/BookLookup.vue';
 import UserPrefs from '~/components/UserPrefs.vue';
@@ -40,10 +40,26 @@ import HeaderBar from '~/components/HeaderBar.vue';
 import Favorites from '~/components/Favorites.vue';
 import WishList from '~/components/WishList.vue';
 import LoginPage from '~/components/LoginPage.vue';
+import { useUserPrefsStore } from '~/stores/userPrefs.js';
 
 
+
+onMounted(() => {
+  if (!document.getElementById('google-gsi-script')) {
+    const script = document.createElement('script')
+    script.src = 'https://accounts.google.com/gsi/client'
+    script.async = true
+    script.defer = true
+    script.id = 'google-gsi-script'
+    document.body.appendChild(script)
+    watch(() => prefs.theme, (val) => {
+    document.documentElement.dataset.theme = val
+}, { immediate: true })
+  }
+})
 const currentView = ref('lookup') //Change to 'login' after OAUTH + Store built.
-const theme = ref('light')
+
+const prefs = useUserPrefsStore()
 
 
 function switchView(view) {
@@ -51,16 +67,14 @@ function switchView(view) {
 }
 
 function toggleTheme() {
-  theme.value = theme.value === 'light' ? 'dark' : 'light'
+  prefs.theme = prefs.theme === 'light' ? 'dark' : 'light'
 }
 
-watch(theme, (val) => {
-    document.documentElement.dataset.theme = val
-})
+
 
 </script>
 
-<style scoped>
+<style>
 body {
   background: var(--color-bg);
   color: var(--color-text);
