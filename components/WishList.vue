@@ -1,7 +1,7 @@
 <template>
     <div class="wishlist">
       <div class="tab-title">
-        <h2 :style="dynamicFontStyle">{{ prefs.name }}'s Wishlist</h2>
+        <h2 :style="dynamicFontStyle">{{ prefs.userName }}'s Wishlist</h2>
       </div>
       <p :style="dynamicFontStyle">Feature coming soon</p>
       <!--BookList Wired to UserStore-->

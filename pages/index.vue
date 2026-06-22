@@ -56,6 +56,7 @@ onMounted(() => {
     document.documentElement.dataset.theme = val
 }, { immediate: true })
   }
+    prefs.loadPrefs()
 })
 const currentView = ref('lookup') //Change to 'login' after OAUTH + Store built.
 

@@ -1,27 +1,35 @@
-<template>
-    <div class="login-page">
-       <h2>Sign in with Google</h2>
-       <GoogleLogin :clientId="clientId" @success="onLoginSuccess" @error="onLoginError"/>
-     </div>
+<script setup>
+import { ref, onMounted, nextTick } from 'vue'
+import { waitForGoogleSDK, initGoogleAuth } from '~/composables/useGoogleAuth'
 
+const buttonEl = ref(null)
+const isLoading = ref(true)
+const hasError = ref(false)
+const errorMessage = ref('')
+
+onMounted(async () => {
+  try {
+    await waitForGoogleSDK()
+    isLoading.value = false
+    await nextTick()
+    initGoogleAuth(buttonEl.value)
+  } catch (err) {
+    isLoading.value = false
+    hasError.value = true
+    errorMessage.value = 'Could not load Google Sign-In. Please check your connection and refresh.'
+  }
+})
+</script>
+
+<template>
+  <div class="login-page">
+    <h2>Sign in with Google</h2>
+    <div v-if="isLoading">Loading sign-in…</div>
+    <div v-else-if="hasError">{{ errorMessage }}</div>
+    <div v-else ref="buttonEl" id="google-login-widget"></div>
+  </div>
 </template>
 
-<script setup>
-import { GoogleLogin } from 'vue3-google-login';
-import { useUserPrefsStore } from '~/stores/userPrefs';
-
-const clientId = import.meta.env.VITE_GOOGLE_CLIENT_ID
-const prefs = useUserPrefsStore()
-
-function onLoginSuccess(response) {
-  prefs.name = response.profileObj?.name || 'User'
-}
-function onLoginError(error) {
-  console.error('Google Login Error:', error)
-  alert('Failed to log in with Google')
-}
-
-</script>
 
 <style scoped>
 .login-page {

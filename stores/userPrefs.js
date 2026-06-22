@@ -2,16 +2,32 @@ import { defineStore } from "pinia";
 
 export const useUserPrefsStore = defineStore('userPrefs', {
     state: () => ({
-        name: 'User',
+        // User Profile (set after login)
+        googleSub: '',
+        userName: 'User',
+        userEmail: '',
+        isLoggedIn: false,
+
+        // User Preferences
         theme: 'light',
         typeface: 'sans-serif1',
         fontSize: 'medium',
         api1: 'google',
     }),
     actions: {
-        setPref(key, value) {
-            this[key] = value
-            this.savePrefs
+        setProfile({ sub, name, email }) {
+            this.googleSub = sub
+            this.userName = name
+            this.userEmail = email
+            this.isLoggedIn = true
+            this.savePrefs()
+        },
+        clearProfile() {
+            this.googleSub = ''
+            this.userName = ''
+            this.userEmail = ''
+            this.isLoggedIn = false
+            this.savePrefs()
         },
         savePrefs() {
             localStorage.setItem('userPrefs', JSON.stringify(this.$state))

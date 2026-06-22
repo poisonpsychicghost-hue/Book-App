@@ -1,6 +1,6 @@
 <template>
     <div class="favorites">
-        <h2 :style="dynamicFontStyle">{{prefs.name}}'s Favorites</h2>
+        <h2 :style="dynamicFontStyle">{{prefs.userName}}'s Favorites</h2>
         <p :style="dynamicFontStyle">Feature Coming Soon</p>
         <!--BookList Hooked Into UserStore-->
     </div>

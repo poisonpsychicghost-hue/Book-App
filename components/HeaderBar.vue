@@ -2,9 +2,12 @@
     <nav class="header-bar">
       <div class="left-bar">
         <button @click="$emit('showPrefs')">Settings</button>
-        <button @click="$emit('showLookup')">Book Lookup</button>
+        <button @click="$emit('showLookup')">Book Search</button>
         <button @click="$emit('showFavorites')">Favorites</button>
         <button @click="$emit('showWishlist')">Wishlist</button>
+      </div>
+      <div>
+        <p v-if="prefs.isLoggedIn">Welcome, {{ prefs.userName }}</p>
       </div>
       <div class="right-bar">
         <button @click="$emit('toggleTheme')">Theme</button>
@@ -14,6 +17,10 @@
 </template>
 
 <script setup>
+import { useUserPrefsStore } from '~/stores/userPrefs';
+
+const prefs = useUserPrefsStore()
+
 defineEmits([
     'showPrefs',
     'showLookup',

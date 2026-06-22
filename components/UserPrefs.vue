@@ -1,7 +1,7 @@
 <template>
     <div>
     <div class="tab-title">
-        <h2>{{ prefs.name }}'s Settings</h2>
+        <h2>{{ prefs.userName }}'s Settings</h2>
     </div>
     <form class="user-prefs" @submit.prevent>
         <label>
@@ -54,15 +54,10 @@
 </template>
 
 <script setup>
-import { onMounted } from 'vue'
 import { useUserPrefsStore } from '~/stores/userPrefs'
 
 const prefs = useUserPrefsStore()
 
-
-watch(prefs.theme, (val) => {
-    document.documentElement.dataset.theme = val
-})
 
 </script>
 

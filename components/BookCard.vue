@@ -4,6 +4,8 @@
         <div class="book-card-header">
             <h2 >{{ book.title }}</h2>
             <button class="summary-button" @click="selectBook">Summary</button>
+            <button v-if="prefs.isLoggedIn">Add to Favorites</button>
+            <button v-if="prefs.isLoggedIn">Add to Wishlist</button>
             <p class="book-card-info" :style="dynamicFontStyle">Author: {{ book.author }}</p>
             <img :src="book.coverUrl" />
         </div>
