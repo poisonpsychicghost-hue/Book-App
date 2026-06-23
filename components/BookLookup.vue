@@ -1,8 +1,8 @@
 <template>
     <div class="book-lookup">
         <SearchBar @search="handleSearch" />
-        <BookList @select="handleSelect" :books="results" />
-        <BookSummary :book="selectedBook" />
+        <BookList :books="results" @select="handleBookSelect" />
+        <BookSummary :book="selectedBook" :summary="summary.value" :loading="loading" />
     </div>
 </template>
 
@@ -12,10 +12,23 @@ import SearchBar from './SearchBar.vue';
 import BookList from './BookList.vue';
 import BookSummary from './BookSummary.vue';
 import { useBookLookup } from '~/composables/useBookLookup.js';
+import { fetchSummary } from '~/composables/useSummaryApi.js';
 
 const selectedBook = ref(null)
+const summary = ref('')
+const loading = ref(false)
 const results = ref([]) 
 const { lookupBooks } = useBookLookup()
+
+function handleBookSelect(book) {
+    selectedBook.value = book
+    loading.value = true
+    fetchSummary(book).then(text => {
+        summary.value = text
+        console.log('Set summary:', summary.value)
+        loading.value = false
+    })
+}
 
 async function handleSearch(term) {
     results.value = await lookupBooks(term)

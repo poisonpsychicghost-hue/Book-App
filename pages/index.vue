@@ -41,9 +41,9 @@ import Favorites from '~/components/Favorites.vue';
 import WishList from '~/components/WishList.vue';
 import LoginPage from '~/components/LoginPage.vue';
 import { useUserPrefsStore } from '~/stores/userPrefs.js';
+import { useBookStore } from '~/stores/userBookStore.js';
 
-
-
+const bookStore = useBookStore()
 onMounted(() => {
   if (!document.getElementById('google-gsi-script')) {
     const script = document.createElement('script')
@@ -57,6 +57,9 @@ onMounted(() => {
 }, { immediate: true })
   }
     prefs.loadPrefs()
+    if (prefs.isLoggedIn){
+      bookStore.load()
+    }
 })
 const currentView = ref('lookup') //Change to 'login' after OAUTH + Store built.
 
@@ -70,7 +73,13 @@ function switchView(view) {
 function toggleTheme() {
   prefs.theme = prefs.theme === 'light' ? 'dark' : 'light'
 }
-
+watch(() => prefs.isLoggedIn, (loggedIn) => {
+  if (loggedIn) {
+    bookStore.load()
+  } else {
+    bookStore.$reset()
+  }
+})
 
 
 </script>

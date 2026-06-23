@@ -34,7 +34,7 @@ async function fetchGoogleBooks(term) {
     title: item.volumeInfo.title,
     author: (item.volumeInfo.authors && item.volumeInfo.authors.join(', ')) || 'Unknown',
     description: item.volumeInfo.description || 'No Description Available',
-    coverURL: item.volumeInfo.imageLinks?.thumbnail || '⛔️'
+    coverUrl: item.volumeInfo.imageLinks?.thumbnail || '⛔️'
   }))
   console.log(`Parsed Books: ${books}`)
   console.table(books)

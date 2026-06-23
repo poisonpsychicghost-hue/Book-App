@@ -40,6 +40,21 @@ defineProps({
     book: Object,
     summary: String
 })
+async function fetchSummary(book) {
+     const prompt = `You are an Expert Book Review Guide. Give an outline and descriptive summary of "${book.title}" by ${book.author}.`
+     const res = await fetch('https://api-inference.huggingface.co/models/facebook/bart-large-cnn', {
+       method: 'POST',
+       headers: {
+         'Content-Type': 'application/json',
+         // Optionally add Authorization if you have a HF token
+         // 'Authorization': 'Bearer YOUR_HF_TOKEN'
+       },
+       body: JSON.stringify({ inputs: prompt })
+     })
+     const data = await res.json()
+     // The summary text may be in data[0].summary_text, check the structure!
+     return data[0]?.summary_text || 'No summary available yet.'
+   }
 
 </script>
 

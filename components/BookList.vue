@@ -4,7 +4,7 @@
         v-for="book in books"
         :key="book.id"
         :book="book"
-        @select="$emit('select', book)"
+        @select="handleBookSelect"
         />
     </div>
 
@@ -12,6 +12,12 @@
 
 <script setup>
 import BookCard from './BookCard.vue';
+
+const emit = defineEmits(['select'])
+
+function handleBookSelect(book) {
+  emit('select', book)
+}
 
 defineProps({
     books: {

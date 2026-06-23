@@ -1,6 +1,6 @@
 <template>
-    <form @submit.prevent="onSearch">
-        <input
+    <form @submit.prevent="onSearch" class="search-form">
+        <input class="search-bar"
             v-model="searchTerm"
             type="text"
             placeholder="Search for a book..."

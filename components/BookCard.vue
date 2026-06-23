@@ -4,8 +4,8 @@
         <div class="book-card-header">
             <h2 >{{ book.title }}</h2>
             <button class="summary-button" @click="selectBook">Summary</button>
-            <button v-if="prefs.isLoggedIn">Add to Favorites</button>
-            <button v-if="prefs.isLoggedIn">Add to Wishlist</button>
+            <button v-if="prefs.isLoggedIn" @click="bookStore.addToFavorites(book)">Add to Favorites</button>
+            <button v-if="prefs.isLoggedIn" @click="bookStore.addToWishlist(book)">Add to Wishlist</button>
             <p class="book-card-info" :style="dynamicFontStyle">Author: {{ book.author }}</p>
             <img :src="book.coverUrl" />
         </div>
@@ -19,12 +19,15 @@
 
 <script setup>
 import { useUserPrefsStore } from '~/stores/userPrefs';
+import { useBookStore } from '~/stores/userBookStore';
+
 
 const prefs = useUserPrefsStore()
+const bookStore = useBookStore()
 const props = defineProps({
     book: Object
 });
-
+console.log('BookStore in BOOK CARD:', bookStore)
 const emit = defineEmits(['select'])
 const fontMap = {
   'sans-serif1': 'var(--font-sans-1)',
@@ -49,6 +52,8 @@ function selectBook() {
     emit('select', props.book)
     console.log(`Selected ${props.book.title}`)
 }
+
+
 
 </script>
 
