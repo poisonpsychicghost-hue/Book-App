@@ -25,7 +25,7 @@
                 <option value="serif1">Serif 1</option>
                 <option value="serif2">Serif 2</option>
                 <option value="cursive">Cursive</option>
-                <option value="monospace">Monospcace</option>
+                <option value="monospace">Monospace</option>
             </select>
         </label>
 

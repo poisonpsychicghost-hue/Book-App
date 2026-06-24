@@ -1,62 +1,186 @@
 :root {
-  /* Fonts */
+  /* ============================================
+     TYPOGRAPHY
+     ============================================ */
+
+  /* Font Families */
   --font-sans-1: system-ui, sans-serif;
   --font-sans-2: 'Lato', Arial, sans-serif;
   --font-serif-1: Georgia, serif;
   --font-serif-2: 'Times New Roman', Times, serif;
   --font-mono: 'Fira Mono', monospace;
-  --font-cursive: 'Pacifico', cursive;
+  --font-cursive: 'Cinzel Decorative', cursive;
 
-  /* Font sizes */
+  /* Font Scale
+     xs: fine print | s: labels | m: body 
+     l: card titles | xl: headers | vl: display */
+  --font-size-xs: 10px;
   --font-size-s: 12px;
-  --font-size-m: 18px;
-  --font-size-l: 24px;
+  --font-size-m: 16px;
+  --font-size-l: 20px;
+  --font-size-xl: 28px;
   --font-size-vl: 36px;
 
-  /* Base spacing */
-  --padding-s: 1rem;
+  /* ============================================
+     SPACING
+     Descending padding scale is intentional:
+     larger font selections receive tighter padding
+     to resist card dimension growth.
+     tight → loose: padding-xs through padding-xl
+     ============================================ */
+  --padding-xs: 0.25rem;
+  --padding-s: 0.5rem;
   --padding-m: 0.75rem;
-  --padding-l: 0.5rem;
-  --padding-vl: 0.25rem;
+  --padding-l: 1rem;
+  --padding-xl: 1.5rem;
 
-  /* Margins */
-  --margin-top-light: 0.5rem;
-  --margin-bottom-heavy: 1.5rem;
-  --margin-right-medium: 1rem;
-  --margin-left-light: 0.5rem;
+  /* Spacing aliases for margins + gaps */
+  --space-xs: 0.25rem;
+  --space-s: 0.5rem;
+  --space-m: 0.75rem;
+  --space-l: 1rem;
+  --space-xl: 1.5rem;
 
-  /* Border radii */
-  --radius-header: 1.5rem;
-  --radius-nav: 1.5rem;
-  --radius-main: 0.25rem;
-  --radius-card: 0.5rem;
-  --radius-footer-top: 0.25rem;
-  --radius-footer-bottom: 1.5rem;
+  /* ============================================
+     BORDER RADII
+     Scale-based. Semantic aliases below if needed.
+     ============================================ */
+  --radius-sm: 0.25rem;    /* sharp: main content areas */
+  --radius-md: 0.5rem;     /* cards, inputs */
+  --radius-lg: 1.5rem;     /* header, nav, footer */
+  --radius-pill: 999px;    /* fully rounded buttons */
 
-  /* Colors: light theme */
-  --color-bg: #f6f8fb;
-  --color-surface: #e3e9f1;
+  /* Semantic aliases */
+  --radius-card: var(--radius-md);
+  --radius-header: var(--radius-lg);
+  --radius-nav: var(--radius-lg);
+
+  /* ============================================
+     COLORS — LIGHT THEME
+     ============================================ */
+
+  /* Surfaces */
+  --color-bg: #f6f4ef;
+  --color-surface: #e8e0d4;
+  --color-surface-raised: #f0ebe3;
+  --color-card: #f5efe6;
+
+  /* Header */
   --color-header: #ffffffcc;
-  --color-footer: #c6c9d3;
-  --color-text: #232629;
-  --color-accent: #79aaff;
-  --color-card: #f9f6f3;
+  --color-header-glass: rgba(255, 255, 255, 0.85);
 
-  /* Effects */
-  --box-shadow-main: 0 6px 24px 0 #a7abb980;
-  --box-shadow-inset: inset 0 4px 18px 0 #c3c6d7b0;
-  --glassy-header: rgba(255,255,255,0.85);
+  /* Footer */
+  --color-footer: #d4cfc6;
+
+  /* Text */
+  --color-text: #232629;
+  --color-text-muted: #6b7280;
+
+  /* Border */
+  --color-border: rgba(139, 111, 68, 0.3);
+
+  /* General Accent — warm gold
+     Used on cards, forms, shelf elements. */
+  --color-accent: #c8a84b;
+  --color-accent-hover: #a8873a;
+  --color-accent-glow: rgba(200, 168, 75, 0.25);
+
+  /* Book Binding Gold
+     Used on BookCard + SmallCard bands and title gradients. */
+  --color-binding-dark: #a88624;
+  --color-binding-mid: #bfa14a;
+  --color-binding-light: #ffe791;
+   --color-brass-deep: #3d2c0a;
+  /* Tesla Tube Lights — HeaderBar EXCLUSIVE
+     Cold electric blue. Not used outside HeaderBar. */
+  --color-tube-idle: #79aaff;
+  --color-tube-bright: #b8ccff;
+  --color-tube-shadow: rgba(106, 110, 216, 0.5);
+  --color-tube-glow: rgba(122, 142, 246, 0.5);
+
+  /* ============================================
+     SHADOWS
+     Named by role, not by location.
+     ============================================ */
+
+  /* Page-level depth */
+  --box-shadow-main: 0 6px 24px 0 rgba(167, 171, 185, 0.5);
+
+  /* Shelf container — outer depth + inner cavity */
+  --box-shadow-depth: 0 8px 28px rgba(0, 0, 0, 0.08);
+  --box-shadow-shelf-inset: inset 0 6px 20px rgba(35, 38, 41, 0.33);
+
+  /* Card resting shadow + accent glow */
+  --box-shadow-card: 0 2px 8px rgba(0, 0, 0, 0.08);
+  --box-shadow-card-glow: inset 0 0 8px var(--color-accent-glow);
+
+  /* Header bar ambient tube glow */
+  --box-shadow-header: 0 8px 24px rgba(26, 28, 46, 0.25),
+                       0 1.5px 8px var(--color-tube-shadow);
+
+  /* Footer */
+  --box-shadow-footer: 0 -2px 28px rgba(35, 47, 78, 0.56),
+                       inset 0 -0.5px 4px rgba(17, 17, 17, 0.47);
+
+  /* ============================================
+     TRANSITIONS
+     Single speed for consistency.
+     ============================================ */
+  --transition-base: 0.25s ease;
+
+  /* ============================================
+     CARD DIMENSIONS
+     Clamped widths for BookCard + SmallCard.
+     Clamp args: min | preferred | max
+     ============================================ */
+  --card-width: clamp(200px, 22vw, 260px);
+  --card-width-small: clamp(140px, 16vw, 180px);
+
+  /* Cover image dimensions — standard 2:3 book ratio */
+  --cover-width: 90px;
+  --cover-height: 135px;
+  --cover-width-small: 55px;
+  --cover-height-small: 85px;
 }
 
+/* ============================================
+   DARK THEME OVERRIDES
+   ============================================ */
 [data-theme="dark"] {
-  --color-bg: #232629;
-  --color-surface: #31343a;
+  /* Surfaces */
+  --color-bg: #1e1c18;
+  --color-surface: #2a2720;
+  --color-surface-raised: #333028;
+  --color-card: #2d2b24;
+
+  /* Header */
   --color-header: #424753cc;
+  --color-header-glass: rgba(40, 48, 70, 0.90);
+
+  /* Footer */
   --color-footer: #23253d;
-  --color-text: #f5f5f5;
-  --color-accent: #2d448f;
-  --color-card: #2d2b26;
-  --box-shadow-main: 0 10px 32px 0 #16181e80;
-  --box-shadow-inset: inset 0 4px 18px 0 #1a1b1fb0;
-  --glassy-header: rgba(40,48,70,0.90);
+
+  /* Text */
+  --color-text: #f0ebe0;
+  --color-text-muted: #9ca3af;
+
+  /* Border */
+  --color-border: rgba(200, 168, 75, 0.25);
+
+  /* General Accent */
+  --color-accent: #c8a84b;
+  --color-accent-hover: #e8c86b;
+  --color-accent-glow: rgba(200, 168, 75, 0.2);
+
+  /* Shadows — heavier in dark mode */
+  --box-shadow-main: 0 10px 32px 0 rgba(22, 24, 30, 0.5);
+  --box-shadow-depth: 0 8px 28px rgba(0, 0, 0, 0.35);
+  --box-shadow-shelf-inset: inset 0 6px 20px rgba(15, 16, 20, 0.65);
+  --box-shadow-card: 0 2px 8px rgba(0, 0, 0, 0.25);
+  --box-shadow-card-glow: inset 0 0 8px var(--color-accent-glow);
+  --box-shadow-header: 0 8px 24px rgba(10, 12, 24, 0.5),
+                       0 1.5px 8px var(--color-tube-shadow);
+  --box-shadow-footer: 0 -2px 28px rgba(15, 20, 40, 0.7),
+                       inset 0 -0.5px 4px rgba(0, 0, 0, 0.6);
+  --box-shadow-surface-highlight: inset 0 -1.5px 8px rgba(187, 180, 180, 0.25);                     
 }

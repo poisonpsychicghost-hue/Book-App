@@ -1,0 +1,269 @@
+/* ============================================
+   BASE.CSS
+   Global resets, document scaffolding,
+   shared utility classes, and interaction patterns.
+   Component-specific styles live in scoped blocks.
+   ============================================ */
+
+/* ============================================
+   1. RESET & DOCUMENT FLOW
+   ============================================ */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  min-height: 100%;
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-sans-1);
+  font-size: var(--font-size-m);
+  line-height: 1.6;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+button {
+  cursor: pointer;
+  font-family: inherit;
+}
+
+/* ============================================
+   2. DOCUMENT SCAFFOLDING
+   header / main / footer column layout
+   ============================================ */
+
+header {
+  font-family: var(--font-sans-2);
+  flex-shrink: 0;
+}
+
+main {
+  flex: 1;
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: var(--padding-m) var(--padding-l);
+}
+
+footer {
+  font-family: var(--font-serif-2);
+  flex-shrink: 0;
+}
+
+/* ============================================
+   3. FADE TRANSITION
+   Used by <transition name="fade"> in index.vue
+   ============================================ */
+
+.fade-enter-active,
+.fade-leave-active {
+  transition: opacity var(--transition-base);
+}
+
+.fade-enter-from,
+.fade-leave-to {
+  opacity: 0;
+}
+
+/* ============================================
+   4. SHELF — Shared bookcase shelf container
+   Used by: BookList, Favorites, WishList
+   Modifier classes handle per-shelf variations.
+   Wood texture applied per-component via
+   background-image overlay on top of color.
+   ============================================ */
+
+.shelf {
+  position: relative;
+  border-radius: var(--radius-sm);
+  box-shadow:
+    var(--box-shadow-depth),
+    var(--box-shadow-shelf-inset),
+    var(--box-shadow-surface-highlight);
+  padding: var(--padding-l);
+  margin-bottom: var(--space-xl);
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-m);
+  min-height: 15vh;
+  background-color: var(--color-surface);
+}
+
+/* Empty shelf state — shelf still reads as a shelf */
+.shelf--empty {
+  align-items: center;
+  justify-content: center;
+  color: var(--color-text-muted);
+  font-family: var(--font-serif-1);
+  font-style: italic;
+  font-size: var(--font-size-m);
+}
+
+/* Compact shelf variant — SmallCard / Wishlist density */
+.shelf--compact {
+  gap: var(--space-s);
+  min-height: 10vh;
+}
+
+/* ============================================
+   5. FORM PANEL — Shared desk notepad surface
+   Used by: UserPrefs, LoginPage
+   ============================================ */
+
+.form-panel {
+  background: var(--color-card);
+  border-radius: var(--radius-md);
+  box-shadow:
+    var(--box-shadow-shelf-inset),
+    var(--box-shadow-surface-highlight);
+  padding: var(--padding-l) var(--padding-xl);
+  margin: var(--space-s) auto var(--space-xl);
+  max-width: 32rem;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-m);
+}
+
+.form-panel label {
+  font-family: var(--font-sans-2);
+  color: var(--color-text);
+  font-size: var(--font-size-m);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+.form-panel input,
+.form-panel select {
+  border-radius: var(--radius-md);
+  padding: var(--padding-xs) var(--padding-s);
+  border: 1.5px solid var(--color-accent);
+  font-family: inherit;
+  font-size: var(--font-size-m);
+  background: var(--color-surface);
+  color: var(--color-text);
+  outline: none;
+  transition: border-color var(--transition-base),
+              box-shadow var(--transition-base);
+}
+
+.form-panel input:focus,
+.form-panel select:focus {
+  border-color: var(--color-accent-hover);
+  box-shadow: 0 0 0 3px var(--color-accent-glow);
+}
+
+/* ============================================
+   6. TAB TITLE — Shared view heading pattern
+   Used by: UserPrefs and any tab-level view
+   ============================================ */
+
+.tab-title {
+  text-align: center;
+  margin-bottom: var(--space-l);
+}
+
+.tab-title h2 {
+  font-family: var(--font-serif-1);
+  font-size: var(--font-size-xl);
+  color: var(--color-text);
+  letter-spacing: 0.03em;
+}
+
+/* ============================================
+   7. WARM PHYSICAL BUTTONS — Tier 2 interaction
+   All buttons outside HeaderBar.
+   Feels like pressing a physical object.
+   No glow. No electric blue. Translate on hover.
+   ============================================ */
+
+.btn-warm {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--color-accent);
+  color: var(--color-bg);
+  border: none;
+  border-radius: var(--radius-md);
+  font-family: var(--font-sans-2);
+  font-size: var(--font-size-s);
+  font-weight: 600;
+  padding: var(--padding-xs) var(--padding-m);
+  box-shadow: var(--box-shadow-card);
+  transition: background var(--transition-base),
+              transform var(--transition-base),
+              box-shadow var(--transition-base);
+}
+
+.btn-warm:hover,
+.btn-warm:focus-visible {
+  background: var(--color-accent-hover);
+  transform: translateY(-2px);
+  box-shadow: var(--box-shadow-depth);
+  outline: none;
+}
+
+.btn-warm:active {
+  transform: translateY(0px);
+  box-shadow: var(--box-shadow-card);
+}
+
+/* Destructive variant — REMOVE buttons */
+.btn-warm--destructive {
+  background: #8b3a3a;
+  color: #f5efe6;
+}
+
+.btn-warm--destructive:hover,
+.btn-warm--destructive:focus-visible {
+  background: #a84444;
+}
+
+/* ============================================
+   8. FOCUS VISIBLE — Accessibility
+   Gold outline for all non-HeaderBar elements.
+   HeaderBar manages its own focus via tube glow.
+   ============================================ */
+
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+}
+
+/* ============================================
+   9. SCROLLBAR — Antiquarian styling
+   Webkit only — graceful degradation elsewhere.
+   ============================================ */
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-surface);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-accent);
+  border-radius: var(--radius-pill);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-accent-hover);
+}
